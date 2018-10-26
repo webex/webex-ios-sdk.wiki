@@ -1,13 +1,15 @@
 In iOS 11, with a new built-in screen recording and broadcast feature, you can record your screen without using a jailbroken app or plug your iPhone into a computer with a software that can screen record.
 you can watch this [[WWDC Video](https://developer.apple.com/videos/play/wwdc2017/606/)] talks about it at a high level.
 
-In SDK screen sharing feature, we transfer iOS device screen recording data to other participants.That's why we need the broadcast upload extension.
+In SDK screen sharing feature, we transfer iOS device screen recording data to other participants. That's why we need the broadcast upload extension.
 
 ![](https://github.com/Noble-Six/SDKExample/blob/master/ScreenSharing.png)
 
 An app that contains one or more extensions is called a containing app. What is the app extension? Apple Said, "An app extension lets you extend custom functionality and content beyond your app and make it available to users while they’re interacting with other apps or the system". You could get all the app extension knowledge on [App Extension Programming Guide](https://developer.apple.com/library/content/documentation/General/Conceptual/ExtensibilityPG/index.html).
 
 ### How to implementation broadcast upload extension(base on Xcode9/Swift4/iOS 11.2):
+1. set up your own App Group, follow this [guide](https://github.com/webex/webex-ios-sdk/wiki/Set-up-an-App-Group) to enable App Group capability and give it a name. It will be used in step 4&5.
+
 1. File->New->Target->In iOS Application Extension->Select BroadCast Upload Extension to create a new extension target (Broadcast Setup UI Extension is an optional target). 
 
 1. Change your project Podfile, add WebexBroadcastExtensionKit for your broadcast extension target for example. Run pod install or pod update from your project directory.
@@ -18,7 +20,7 @@ target 'SDKExampleBroadcastExtension' do
 end
 ```
 
-3. In Xcode, you will find SampleHandle.swift in your project broadcast extension folder. Use SDK broadcast extension API to make the screen share feature work. 
+4. In Xcode, you will find SampleHandle.swift in your project broadcast extension folder. Use SDK broadcast extension API to make the screen share feature work. 
 Start broadcast when your extension gets ready. Also, you need adding your app and your extension into same App Group and pass the App Group Identifier to SDK. See this wiki for setting up an app group [setting up an app group](https://github.com/webex/webex-ios-sdk/wiki/Set-up-an-App-Group).
 ```swift
 WebexBroadcastExtension.sharedInstance.start(applicationGroupIdentifier: "group.your.application.group.identifier") {
@@ -87,7 +89,7 @@ WebexBroadcastExtension.sharedInstance.onStateChange = {
 ```
 Here is a simple example of these APIs usage:[API Demo](https://github.com/webex/webex-ios-sdk-example/blob/develop/KitchenSinkBroadcastExtension/SampleHandler.swift).
 
-4. In containing app, use a new MediaOption constructor init a call with sending screen share ability.
+5. In containing app, use a new MediaOption constructor init a call with sending screen share ability.
 ```swift
 webex.phone.dial("coworker@acm.com", option: MediaOption.audioVideoScreenShare(video: ..., screenShare: ..., applicationGroupIdentifier: "group.your.application.group.identifier"))) { 
     ret in
@@ -122,16 +124,16 @@ call.stopSharing() {
     // ...
 }
 ```
-to stop sharing with other participants.You can find the complete demo App on this GitHub [repo](https://github.com/webex/webex-ios-sdk-example/).
+to stop sharing with other participants. You can find the complete demo App on this GitHub [repo](https://github.com/webex/webex-ios-sdk-example/).
 
 
-5. Run your Broadcast extension:
+6. Run your Broadcast extension:
     * Add screen recording to control center: Open Settings -> Control Center -> Customize Controls. Tap '+' on Screen Recording.
-    * To start your broadcast extension: Swipe up to open Control Center. Long press on recoridng button. Select your extension, tap Start Broadcast button.
+    * To start your broadcast extension: Swipe up to open Control Center. Long press on recording button. Select your extension, tap Start Broadcast button.
 
-6. Debug your app extension:
-    * If you already debugging your app by Xcode. you could find and attach to app extension process when it gets started.Go to the menu of Xcode->Debug->Attach to Process->find your broadcast extension and click it.
-    * Press menu Debug->Attach to Process->By Process Identifer (PID) or Name..., input the app extension's name, to start your extension, Xcode can attach it automatically.
+7. Debug your app extension:
+    * If you already debugging your app by Xcode. you could find and attach to the app extension process when it gets started. Go to the menu of Xcode->Debug->Attach to Process->find your broadcast extension and click it.
+    * Press menu Debug->Attach to Process->By Process Identifier (PID) or Name..., input the app extension's name, to start your extension, Xcode can attach it automatically.
 
 ### Some suggestions for developing app extension:
 1. As Apple mentioned, app extension's life cycle and environment are different with an app. The app extension has some strict restrictions on memory/CPU usage and other system resources. So we recommend not to do any heavy work in the app extension.
