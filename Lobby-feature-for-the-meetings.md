@@ -9,7 +9,7 @@ People may need to wait to be admitted before joining the meeting in these cases
 When the attendee is waiting in lobby, the `onWaiting` callback will be invoked with the reason why the attendee waits in the lobby. 
 
 ```swift
-call.onWaiting = {[weak self] reason in
+call.onWaiting = {reason in
 		   ...
                  }
 ```
