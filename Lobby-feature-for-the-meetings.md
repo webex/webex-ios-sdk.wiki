@@ -17,3 +17,9 @@ call.onWaiting = {reason in
 And the `onConnected` callback will be invoked normally when the attendee enter the meeting from lobby.
 
 For the host of the meeting, If a attendee enters the lobby, the `onCallMembershipChanged` callback will be invoked with the `CallMembershipChangedEvent.waiting` event, and then the `Call.letIn` function can be used to let this attendee into the meeting.
+
+```swift
+call.letIn([membership], completionHandler: { (error) in
+                                              ...
+                                            })
+```
