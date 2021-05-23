@@ -15,7 +15,7 @@ An app that contains one or more extensions is called a containing app. What is 
 1. Change your project Podfile, add WebexBroadcastExtensionKit for your broadcast extension target for example. Run pod install or pod update from your project directory.
 ```swift
 target 'SDKExampleBroadcastExtension' do
-    platform :ios, '11.2'
+    platform :ios, '13.0'
     pod 'WebexBroadcastExtensionKit'
 end
 ```
@@ -87,16 +87,9 @@ WebexBroadcastExtension.sharedInstance.onStateChange = {
                     
                 }
 ```
-Here is a simple example of these APIs usage:[API Demo](https://github.com/webex/webex-ios-sdk-example/blob/develop/KitchenSinkBroadcastExtension/SampleHandler.swift).
+Here is a simple example of these APIs usage:[API Demo](https://github.com/webex/webex-ios-sdk-example/blob/master/KitchenSinkBroadcastExtension/SampleHandler.swift).
 
-5. In containing app, use a new MediaOption constructor init a call with sending screen share ability.
-```swift
-webex.phone.dial("coworker@acm.com", option: MediaOption.audioVideoScreenShare(video: ..., screenShare: ..., applicationGroupIdentifier: "group.your.application.group.identifier"))) { 
-    ret in
-    //...
-}
-```
-Using call.oniOSBroadcastingChanged call back to observe user's broadcast extension is connected or not.
+5. Using call.oniOSBroadcastingChanged call back to observe user's broadcast extension is connected or not.
 ```swift
 call.oniOSBroadcastingChanged = {
     event in
@@ -117,7 +110,7 @@ call.startSharing() {
     // ...
 }
 ```
-to sharing your screen and 
+to share your screen and 
 ```swift
 call.stopSharing() {
     error in
