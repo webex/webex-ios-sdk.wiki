@@ -25,7 +25,7 @@ Assuming you already have an Xcode project, e.g. _MyWebexApp_, for your iOS app,
     ```bash
     pod setup
     ```
-    
+
 3. Create a new file, `Podfile`, with following content in your _MyWebexApp_ project directory:
 
     ```ruby
@@ -34,12 +34,12 @@ Assuming you already have an Xcode project, e.g. _MyWebexApp_, for your iOS app,
     use_frameworks!
 
     target 'MyWebexApp' do
-      platform :ios, '11.0'
+      platform :ios, '13.0'
       pod 'WebexSDK'
     end
 
     target 'MyWebexAppBroadcastExtension' do
-        platform :ios, '11.2'
+        platform :ios, '13.0'
         pod 'WebexBroadcastExtensionKit'
     end
     ```
@@ -54,20 +54,22 @@ Assuming you already have an Xcode project, e.g. _MyWebexApp_, for your iOS app,
 
 6. To your app’s `Info.plist`, please add an entry `GroupIdentifier` with the value as your app's GroupIdentifier. This is required so that we can get a path to store the local data warehouse.
 
-7. Modify the `Signing & Capabilities` section in your xcode project as follows
-<img src="images/signing_and_capabilities.png" width="80%" height="80%">
+7. If you'll be using [WebexBroadcastExtensionKit](https://cocoapods.org/pods/WebexBroadcastExtensionKit), You also need to add an entry `GroupIdentifier` with the value as your app's GroupIdentifier to your Broadcast Extension target. This is required so that we that we can communicate with the main app for screen sharing.
+
+8. Modify the `Signing & Capabilities` section in your xcode project as follows
+![Signing and Capabilities](https://github.com/webex/webex-ios-sdk-example/blob/b94bd7419d7be2ad4c695ec289f681ba3d19f04d/images/signing_and_capabilities.png)
 
 ## Major changes
-1. Starting from 3.0.0, We require new scope entitlements for your integrations to work with WebexSDK v3. Please follow the guide to set up a new integration for v3 SDKs
+1. Starting from 3.0.0, We require new scope entitlements for your integrations to work with WebexSDK v3. Please follow [this guide](https://github.com/webex/webex-ios-sdk/wiki/App-Registration-for-Mobile-SDK-v3) to set up a new integration for v3 SDKs
 2. Starting from 3.0.0, we have a new entry point for the SDK. i.e: `webex.initialize(:completionHandler)`. This needs to be invoked before any other API(even before Auth). This method internally bootstraps the SDK and all it's components.
-3. We have transitioned from using a `Response` class wrapped around a `Result` object to just using a `Result` class in our completion handlers
+3. We have transitioned from using a `ServiceResponse` class wrapped around a `Result` object to just using a `Result` class in our completion handlers
 4. To your app’s `Info.plist`, please add an entry `GroupIdentifier` with the value as your app's GroupIdentifier. This is required so that we can get a path to store the local data warehouse.
 5. `Webex.getLogFileUrl()`: You can use this to extract the WebexSDK logs as a zip file. 
 6. Currently all resource ids that are exposed from the sdk are barebones GUIDs. You cannot directly use these ids to make calls to [webexapis.com](webexapis.com). You'll need to call `Webex.base64Encode(:ResourceType:resource:completionHandler)` to get a base64 encoded resource. But you're free to interchange between base64 encoded resource ids and barebones GUID while providing them as input to the sdk APIs.
 
 Previous syntax:
 ```swift
-webex.phone.dial("coworker@acm.com", option: MediaOption.audioVideo(local: ..., remote: ...)) { response in
+webex.phone.dial("coworker@example.com", option: MediaOption.audioVideo(local: ..., remote: ...)) { (response: ServiceResponse<[Call]>) in
         switch response.result {
         case .success(let call):
             call.onConnected = {
@@ -84,7 +86,7 @@ webex.phone.dial("coworker@acm.com", option: MediaOption.audioVideo(local: ..., 
 
 New syntax:
 ```swift
-webex.phone.dial("coworker@acm.com", option: MediaOption.audioVideo(local: ..., remote: ...)) { result in
+webex.phone.dial("coworker@example.com", option: MediaOption.audioVideo(local: ..., remote: ...)) { (result: Result<[Call]>) in
         switch result {
         case .success(let call):
             call.onConnected = {
@@ -185,7 +187,7 @@ webex.phone.dial("coworker@acm.com", option: MediaOption.audioVideo(local: ..., 
 
 ## Other changes
 
-Here are other changes that are required totransition from Webex SDK v2 to Webex SDK v3:
+Here are some other changes that are required to transition from Webex SDK v2 to Webex SDK v3:
 
 1. `Phone.register()` API is no more required because this happens at the time of login internally. You have to comment/remove this.
 2. `Phone.deregister()` API is no more required. You have to comment/remove this.
@@ -193,3 +195,4 @@ Here are other changes that are required totransition from Webex SDK v2 to Webex
 4. You can no longer use your own auth code for logging in. All OAuth logins have to be started through the SDK.
 5. All resource ids that are exposed from the sdk are barebones GUIDs. You cannot directly use these ids to make calls to [webexapis.com](webexapis.com). You'll need to call `Webex.base64Encode(:ResourceType:resource:completionHandler)` to get a base64 encoded resource. However, you're free to interchange between base64 encoded resource ids and barebones GUID while providing them as input to the sdk APIs.
 6. A new API `Webex.getLogFileUrl()` has been introduced that provides a local zip file url of all the SDK logs. Please use this method to grab the log files for debugging
+7. Manually calling `Message.update()` is no longer required as this is updated automatically now. Hence this API is removed.
