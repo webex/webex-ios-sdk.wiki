@@ -1,7 +1,7 @@
 ## What is Multi-stream?
 With multi-stream, you'll see the video of the most active participants in your meetings. You can open a certain number of video streams to display active participants. The most active speaker who is currently talking now will be displayed on the main remote video view, and the other active speakers will be displayed on the video views.
 
-
+![Multistream demo](https://github.com/webex/webex-ios-sdk-example/blob/4716800a38c3bc91dd3de34abaa7170245dce821/images/multistream.jpeg)
 
 ## Typical Scenario
 In a meeting with more than two participants, if you want to see the active speaker along with other joined participants, you can use multi-stream to achieve it.
