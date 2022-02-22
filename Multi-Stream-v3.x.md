@@ -1,5 +1,13 @@
 ## What is Multi-stream?
-With multi-stream, you'll see the video of the most active participants in your meetings. You can open a certain number of video streams to display active participants. The most active speaker who is currently talking now will be displayed on the main remote video view, and the other active speakers will be displayed on the video views.
+With multi-stream, you'll see the video of the most active participants in your meetings.
+
+* Stream order will be allocated in the order of joining the meeting.
+* If the joined participant count goes above 6 (self + remote + aux streams), they will get into the queue and will not be allocated to any of the available streams as our limit is reached.
+* If some one from the queue will speak he will get into the allocated stream and will replace the stream who is less active in the meeting.
+* If some one from the allocated stream leaves the meeting, the random participant from the queue will replace the stream.
+* The [Active Speaker API](https://webex.github.io/webex-ios-sdk/Structs/CallMembership.html#/s:8WebexSDK14CallMembershipV15isActiveSpeakerSbvp) can be used to check if the participant is active speaker.
+* The [ActiveSpeakerChangedEvent](https://webex.github.io/webex-ios-sdk/Classes/Call/MediaChangedEvent.html#/s:8WebexSDK4CallC17MediaChangedEventO013activeSpeakereF0yAeA0C10MembershipVSg_AItcAEmF) is triggered if active speaker changes.
+
 
 ![Multistream demo](https://github.com/webex/webex-ios-sdk-example/blob/4716800a38c3bc91dd3de34abaa7170245dce821/images/multistream.jpeg)
 
