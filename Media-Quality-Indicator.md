@@ -1,4 +1,4 @@
-### Available from v3.4.0-Beta
+### These api's are available from v3.4.0 onwards
 # Media Quality Indicator
 Media Quality Indicator can be received after registering callback on call/Meeting. These api's are available from v3.4.0 onwards
 
