@@ -8,7 +8,7 @@ In SDK screen sharing feature, we transfer iOS device screen recording data to o
 An app that contains one or more extensions is called a containing app. What is the app extension? Apple Said, "An app extension lets you extend custom functionality and content beyond your app and make it available to users while they’re interacting with other apps or the system". You could get all the app extension knowledge on [App Extension Programming Guide](https://developer.apple.com/library/content/documentation/General/Conceptual/ExtensibilityPG/index.html).
 
 ### How to implementation broadcast upload extension(base on Xcode9/Swift4/iOS 11.2):
-1. Set up your own App Group, follow this [guide](https://github.com/webex/webex-ios-sdk/wiki/Set-up-an-App-Group) to enable App Group capability and give it a name. It will be used in step 4&5.
+1. Set up your own App Group, follow this [guide](https://github.com/webex/webex-ios-sdk/wiki/Setting-App-Group) to enable App Group capability and give it a name. It will be used in step 4&5.
 
 1. File->New->Target->In iOS Application Extension->Select BroadCast Upload Extension to create a new extension target (Broadcast Setup UI Extension is an optional target). 
 
