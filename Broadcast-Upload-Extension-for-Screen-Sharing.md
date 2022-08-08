@@ -21,7 +21,7 @@ end
 ```
 
 4. In Xcode, you will find SampleHandle.swift in your project broadcast extension folder. Use SDK broadcast extension API to make the screen share feature work. 
-Start broadcast when your extension gets ready. Also, you need adding your app and your extension into same App Group and pass the App Group Identifier to SDK. See this wiki for setting up an app group [setting up an app group](https://github.com/webex/webex-ios-sdk/wiki/Set-up-an-App-Group).
+Start broadcast when your extension gets ready. Also, you need adding your app and your extension into same App Group and pass the App Group Identifier to SDK. See this wiki for setting up an app group [setting up an app group](https://github.com/webex/webex-ios-sdk/wiki/Setting-App-Group).
 ```swift
 WebexBroadcastExtension.sharedInstance.start(applicationGroupIdentifier: "group.your.application.group.identifier") {
    error in
