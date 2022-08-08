@@ -1,4 +1,3 @@
-# Webex iOS SDK v3.0 CUCM Usage Guide
 Using the Cisco Webex iOS SDK v3.0, you can place, receive, transfer and merge CUCM calls.
 
 ## Usage
