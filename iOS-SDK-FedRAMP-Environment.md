@@ -1,5 +1,3 @@
-# iOS SDK - FedRAMP Environment
-
 ## Client ID - FedRAMP Compliant
 Please contact developer support team for generation of client ID.
 
