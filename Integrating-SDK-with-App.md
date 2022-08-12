@@ -49,7 +49,7 @@ Assuming you already have an Xcode project, e.g. _MyWebexApp_, for your iOS app,
 
 6. If you'll be using [WebexBroadcastExtensionKit](https://cocoapods.org/pods/WebexBroadcastExtensionKit), You also need to add an entry `GroupIdentifier` with the value as your app's GroupIdentifier to your Broadcast Extension target. This is required so that we that we can communicate with the main app for screen sharing.
 
-7. Modify the `Signing & Capabilities` section in your xcode project as follows 
-<img src="https://github.com/webex/webex-ios-sdk-example/blob/master/images/signing_and_capabilities.png" width="80%" height="80%">
+7. Modify the `Signing & Capabilities` section in your xcode project as follows:
+   <img src="https://github.com/webex/webex-ios-sdk-example/blob/master/images/signing_and_capabilities.png" width="80%" height="80%">
 
 8. A sample app that implements this SDK with source code can be found at [https://github.com/webex/webex-ios-sdk-example](https://github.com/webex/webex-ios-sdk-example) . This is to showcase how to consume the APIs and not meant to be a production grade app.
