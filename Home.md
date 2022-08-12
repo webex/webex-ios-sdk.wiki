@@ -1,4 +1,5 @@
 ### App Bootstrap
+* [Integrating SDK with App](https://github.com/webex/webex-ios-sdk/wiki/Integrating-SDK-with-App)
 * [Migration Guide from SDK 2.x to 3.x](https://github.com/webex/webex-ios-sdk/wiki/Migration-Guide-from-SDK-2.x-to-3.x)
 * [App Registration for Mobile SDK 3.x](https://github.com/webex/webex-ios-sdk/wiki/App-Registration-for-Mobile-SDK-3.x)
 
