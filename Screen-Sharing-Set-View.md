@@ -1,4 +1,4 @@
-In order to view the screen/content sharing from remote participant, the [`MedidOption`](https://webex.github.io/webex-ios-sdk/Structs/MediaOption.html) used by `dial` or `answer` must be created by `audioVideoScreenShare` function.
+In order to view the screen/content sharing from remote participant, the [`MediaOption`](https://webex.github.io/webex-ios-sdk/Structs/MediaOption.html) used by `dial` or `answer` must be created by `audioVideoScreenShare` function.
 
 ```swift
 let option = MediaOption.audioVideoScreenShare(video: (localVideoView, remoteVideoView), screenShare: remoteScreenView)
