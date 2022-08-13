@@ -125,4 +125,4 @@ Using the Cisco Webex iOS SDK v3.0, you can place, receive, transfer and merge C
 
 ## CUCM CALL NOTIFICATIONS: 
 
-For CUCM incoming call notifications, please visit [App Registration For Mobile SDK v3](https://github.com/webex/webex-ios-sdk/wiki/App-Registration-for-Mobile-SDK-v3)
+For CUCM incoming call notifications, please visit [App Registration For Mobile SDK v3](https://github.com/webex/webex-ios-sdk/wiki/App-Registration-for-Mobile-SDK-3.x)
