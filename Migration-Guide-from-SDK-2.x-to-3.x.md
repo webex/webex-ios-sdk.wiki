@@ -58,7 +58,7 @@ Assuming you already have an Xcode project, e.g. _MyWebexApp_, for your iOS app,
 ![Signing and Capabilities](https://github.com/webex/webex-ios-sdk-example/blob/b94bd7419d7be2ad4c695ec289f681ba3d19f04d/images/signing_and_capabilities.png)
 
 ## Major changes
-1. Starting from 3.0.0, We require new scope entitlements for your integrations to work with WebexSDK v3. Please follow [this guide](https://github.com/webex/webex-ios-sdk/wiki/App-Registration-for-Mobile-SDK-v3) to set up a new integration for v3 SDKs
+1. Starting from 3.0.0, We require new scope entitlements for your integrations to work with WebexSDK v3. Please follow [this guide](https://github.com/webex/webex-ios-sdk/wiki/App-Registration-for-Mobile-SDK-3.x) to set up a new integration for v3 SDKs
 2. Starting from 3.0.0, we have a new entry point for the SDK. i.e: `webex.initialize(:completionHandler)`. This needs to be invoked before any other API(even before Auth). This method internally bootstraps the SDK and all it's components.
 3. We have transitioned from using a `ServiceResponse` class wrapped around a `Result` object to just using a `Result` class in our completion handlers
 4. To your app’s `Info.plist`, please add an entry `GroupIdentifier` with the value as your app's GroupIdentifier. This is required so that we can get a path to store the local data warehouse.
