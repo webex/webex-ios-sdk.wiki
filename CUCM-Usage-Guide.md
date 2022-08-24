@@ -1,23 +1,33 @@
 Using the Cisco Webex iOS SDK v3.0, you can place, receive, transfer and merge CUCM calls.
 
+To get started developer need to first login to CUCM and then wait for Phone Services to get connected, once both steps are successful, you are good to start enjoying features of CUCM.
+
 ## Usage
 
-1. Check if you're already logged into CUCM
+1. Start the UC Services 
+
+    ```swift
+        webex.startUCServices()
+    ```
+
+2. Check if you're already logged into CUCM
+
     ```swift
         var isUCLoggedIn = webex.isUCLoggedIn()
         if(isUCLoggedIn) {
             // Successfully logged in to the CUCM service
         }
     ```
-2. Check if you're connected to CUCM server
+
+3. If you're not logged in, you can start the login process by providing the UC domain / serverUrl from the user and invoking the below method. Note: Provide only either a domain or a server, but not both.
+
     ```swift
-        let status = webex.getUCServerConnectionStatus()
-        if status == .Connected {
-            // You're successfully connected to a CUCM server
-        }
+        webex.ucLoginDelegate = self // always ensure ucLoginDelegate is set before invoking below method
+        webex.setUCDomainServerUrl(ucDomain: "cucm.example.com", serverUrl: "cucmserver.example.com")
     ```
 
-3. Webex SDK exposes a delegate protocol called `WebexUCLoginDelegate`. This is useful for hooking into the async CUCM operations like login status change, server connection status change, etc. Your class should conform to this protocol and set it appropriately like so:
+4. Webex SDK exposes a delegate protocol called `WebexUCLoginDelegate`. This is useful for hooking into the async CUCM operations like login status change, server connection status change, etc. Your class should conform to this protocol and set it appropriately like so:
+
     ```swift
         class YourViewController: UIViewController {
             override func viewDidAppear(_ animated: Bool) {
@@ -41,7 +51,7 @@ Using the Cisco Webex iOS SDK v3.0, you can place, receive, transfer and merge C
                 }
             }
             
-            func showUCSSOLoginView(to url: String) {
+            func loadUCSSOView(to url: String) {
                 // If your cucm server supports SSO based sign in, you'll need to open a webview using `webex.getUCSSOLoginView` helper like below
                 webex.getUCSSOLoginView(parentViewController: self, ssoUrl: url) { success in
                     if let success = success, success {
@@ -50,6 +60,11 @@ Using the Cisco Webex iOS SDK v3.0, you can place, receive, transfer and merge C
                 }
             }
             
+           func onUCSSOLoginFailed(failureReason: UCSSOFailureReason) {
+                // If the SSO login failed due to reason like session expiry, you'll need to re login using `webex.retryUCSSOLogin` helper like below 
+                webex.retryUCSSOLogin()
+           }
+
             func showUCNonSSOLoginView() {
                 // If your cucm server requires a non-sso(username/password) flow, this delegate method will be invoked
                 // You should collect the username / password from user and call the below method 
@@ -59,14 +74,15 @@ Using the Cisco Webex iOS SDK v3.0, you can place, receive, transfer and merge C
 
     ``` 
 
-4. If you're not logged in, you can start the login process by providing the UC domain / serverUrl from the user and invoking the below method. Note: Provide only either a domain or a server, but not both.
-
+5. Check if you're connected to CUCM server
     ```swift
-        webex.ucLoginDelegate = self // always ensure ucLoginDelegate is set before invoking below method
-        webex.setUCDomainServerUrl(ucDomain: "cucm.example.com", serverUrl: "cucmserver.example.com")
+        let status = webex.getUCServerConnectionStatus()
+        if status == .Connected {
+            // You're successfully connected to a CUCM server
+        }
     ```
 
-5. Once you're successfully logged in, You can start making calls as usual using either a PSTN number or a sip uri using the regular `webex.phone.dial()` api e.g:
+5. Once you're successfully connected, You can start making calls as usual using either a PSTN number or a sip uri using the regular `webex.phone.dial()` api e.g:
     ```swift 
         let mediaOption = MediaOption.audioOnly()
         webex.phone.dial("+1800123456", option: mediaOption) { result in
@@ -123,6 +139,9 @@ Using the Cisco Webex iOS SDK v3.0, you can place, receive, transfer and merge C
         }  
     ```
 
+## Flow Chart for CUCM Login:
+
+![](https://raw.githubusercontent.com/webex/webex-ios-sdk-example/c7e4303eca2a039122464e5eee781749ae3a87be/images/CUCM-flow-iOS-SDK.png)
 ## CUCM CALL NOTIFICATIONS: 
 
 For CUCM incoming call notifications, please visit [App Registration For Mobile SDK v3](https://github.com/webex/webex-ios-sdk/wiki/App-Registration-for-Mobile-SDK-3.x)
