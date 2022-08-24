@@ -8,7 +8,7 @@ With the pin stream feature, you can pin any participant in the meeting and that
 * The pin stream will not come to the active speaker stage.
 
 <ul>
-<img src="images/multistream_pinstream.png" width="60%" height="60%">
+<img src="https://raw.githubusercontent.com/webex/webex-ios-sdk-example/7fd95fb39cd2b8857f07a91e60c29f26efb1bc4f/images/multistream_pinstream.png" width="60%" height="60%">
 </ul>
 
 ## Typical Scenario
