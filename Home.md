@@ -23,6 +23,7 @@
 * [Multi Stream in SDK 2.8 Using Aux Streams](https://github.com/webex/webex-ios-sdk/wiki/Multi-Stream-in-SDK-2.8-Using-Aux-Streams)
 * [Multi Stream in SDK 3.0 Using Aux Streams](https://github.com/webex/webex-ios-sdk/wiki/Multi-Stream-in-SDK-3.0-Using-Aux-Streams)
 * [Multi Stream in SDK 3.5 Using Categories](https://github.com/webex/webex-ios-sdk/wiki/Multi-Stream-in-SDK-3.5-Using-Categories)
+* [Multi Stream Video Pinning in SDK 3.6](https://github.com/webex/webex-ios-sdk/wiki/Multi-stream-Video-Pinning)
 
 ### Screen Sharing
 * [Setting App Group](https://github.com/webex/webex-ios-sdk/wiki/Setting-App-Group)
