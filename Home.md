@@ -3,6 +3,7 @@
 * [Basic Usage Guide](https://github.com/webex/webex-ios-sdk/wiki/Basic-Usage-Guide)
 * [Migration Guide from SDK 2.x to 3.x](https://github.com/webex/webex-ios-sdk/wiki/Migration-Guide-from-SDK-2.x-to-3.x)
 * [App Registration for Mobile SDK 3.x](https://github.com/webex/webex-ios-sdk/wiki/App-Registration-for-Mobile-SDK-3.x)
+* [iOS-SDK-3.x-Framework-Size-Reduction](https://github.com/webex/webex-ios-sdk/wiki/iOS-SDK-3.x-Framework-Size-Reduction)
 
 ### FedRAMP Support
 * [iOS SDK FedRAMP Environment](https://github.com/webex/webex-ios-sdk/wiki/iOS-SDK-FedRAMP-Environment)
