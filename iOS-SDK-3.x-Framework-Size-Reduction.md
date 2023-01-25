@@ -1,5 +1,7 @@
 # SDK Frameworks
 
+NOTE: All frameworks are stripped from v3.7 onwards.
+
 Webex iOS SDK comes with both **iPhoneOS (arm64)** and **Simulator (x86_64)** architectures to test it on both simulator and device while development but when the app is uploaded to the App Store only arm64 architecture is uploaded which is automatically taken care by cocoapods. If you wish to not use cocoapods to manage your dependencies please refer _strip-architectures.sh_ script to remove the x86_64 architecture at the time of releasing your app.
 
 * WebexSDK.framework (v3.6.0) size: **486MB**     
