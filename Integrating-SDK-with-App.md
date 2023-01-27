@@ -25,14 +25,26 @@ Assuming you already have an Xcode project, e.g. _MyWebexApp_, for your iOS app,
 
     ```ruby
     source 'https://github.com/CocoaPods/Specs.git'
+    ```
+    - Full SDK : WebexSDK
 
-    use_frameworks!
-
-    target 'MyWebexApp' do
-      platform :ios, '13'
+    ```
+   target 'WebexDemoApp' do
+      platform :ios, '13.0'
       pod 'WebexSDK'
-    end
+   end
+    ```
+   - Meeting SDK : WebexSDK/Meeting
 
+    ```
+    target 'WebexMeetingDemoApp' do
+       platform :ios, '14.0'
+       pod 'WebexSDK/Meeting'
+    end
+    ```
+   - Broadcast Extension : WebexBroadcastExtensionKit
+
+    ```
     target 'MyWebexAppBroadcastExtension' do
         platform :ios, '13'
         pod 'WebexBroadcastExtensionKit'
