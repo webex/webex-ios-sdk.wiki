@@ -1,4 +1,3 @@
-# Syncing Spaces API's
 Syncing Spaces API's can be used to show loading indicator or wait till they are completed to after login. These api's are available from v3.8.0 onwards
 
 
