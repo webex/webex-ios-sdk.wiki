@@ -45,8 +45,7 @@ webex.spaces.onSyncingSpacesStatusChanged = { isSpacesSyncInProgress in
     // isSpacesSyncInProgress will be false if Spaces Sync is completed
  }
 ```
-![Screenshot 2023-02-28 at 11 24 05 AM](https://user-images.githubusercontent.com/84726200/222067519-dc999b16-7ede-4842-ae75-2cfd9e2bbbf5.png)
-
+![Screenshot 2023-03-01 at 4 15 07 PM](https://user-images.githubusercontent.com/84726200/222117387-a9888f35-be35-4af9-aac7-5c5acf601aef.png)
 
 
 ## Post Text Message
