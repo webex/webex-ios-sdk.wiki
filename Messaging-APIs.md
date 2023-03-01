@@ -30,6 +30,25 @@ Message API supports real-time post/delete/list/reception features
     - [thumb nail into particular directory](#download-thumb-nails-into-particular-destination)
     - [thumb nail with progress handler](#download-thumb-nails-with-progress-handler)
 
+### NOTE: 
+Before making any API calls on the spaces or using spaceId for loading messages in a space or making a space call use the following APIs to be sure all spaces are correctly synced in the local data warehouse.
+
+```swift
+// Denotes if syncing latest conversations to local data warehouse is complete.
+// returns true if Spaces Sync is completed
+// returns false if Spaces Sync is InProgress
+webex.spaces.isSpacesSyncCompleted 
+    
+// The callback handler for when syncing status for spaces changes.
+webex.spaces.onSyncingSpacesStatusChanged = { isSpacesSyncInProgress in
+    // isSpacesSyncInProgress will be true if Spaces Sync is InProgress
+    // isSpacesSyncInProgress will be false if Spaces Sync is completed
+ }
+```
+![Screenshot 2023-02-28 at 11 24 05 AM](https://user-images.githubusercontent.com/84726200/222067519-dc999b16-7ede-4842-ae75-2cfd9e2bbbf5.png)
+
+
+
 ## Post Text Message
 ### Post text message to person id
 post a simple text message to a person with personId.
