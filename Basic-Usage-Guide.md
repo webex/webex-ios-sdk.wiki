@@ -26,12 +26,17 @@ Here are some examples of how to use the iOS SDK in your app.
                 authenticator.authorize(parentViewController: self) { result in
                 if result == .success {
                     print("Login successful")
+                    webex.onInitialSpacesSyncCompleted = {
+                        print("Spaces initial sync successful")
+                    }
                 } else {
                     print("Login failed")
                 }
             }
             }
         }
+
+     
     ```
 
 2. Create the Webex instance with Guest ID authentication ([JWT](https://jwt.io/)-based):
@@ -52,6 +57,9 @@ Here are some examples of how to use the iOS SDK in your app.
                     case .success(let authenticated):
                         if authenticated {
                             print("JWT Login successful")
+                            webex.onInitialSpacesSyncCompleted = {
+                                print("Spaces initial sync successful")
+                            }
                         }
                     }
                 })
