@@ -22,6 +22,7 @@ After removing dSym you should see the size of frameworks reduced by more than h
 * WebexSDK.framework (v3.6.0) size: **205MB**     
 * WebexBroadcastExtensionKit.framework (v3.6.0) size: **1MB**
 
+NOTE: For comparing size of Webex iOS SDK, please compare the TestFlight build so it only contains 1 architecture (arm64). Latest release supports M1 mac architecture which might bloat up the WebexSDK pods size.
 
 # References
 
