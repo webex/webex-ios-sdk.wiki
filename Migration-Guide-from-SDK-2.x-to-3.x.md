@@ -161,21 +161,26 @@ webex.phone.dial("coworker@example.com", option: MediaOption.audioVideo(local: .
 ```
 ### New syntax
 ```swift
-    let authenticator = JWTAuthenticator()
+        let authenticator = JWTAuthenticator()
     let webex = Webex(authenticator: authenticator)
     webex.enableConsoleLogger = true 
     webex.logLevel = .debug // Highly recommended to make this end-user configurable incase you need to get detailed logs.
     webex.initialize { [weak self] isLoggedIn in
-            guard let self = self else { return }
+        guard let self = self else { return }
             if isLoggedIn {
                 print("User is authorized")
             } else {
-                authenticator.authorizedWith(jwt: myJwt) { success in
-                    if success {
-                        print("Login successful")
-                    } else {
+                authenticator.authorizedWith(jwt: myJwt, completionHandler: { result in
+                    switch result {
+                    case .failure(let error):
                         print("Login failed")
-                        return
+                    case .success(let authenticated):
+                        if authenticated {
+                            print("JWT Login successful")
+                        }
+                        else {
+                            print("JWT Login failed")
+                        }
                     }
                 })
             }
