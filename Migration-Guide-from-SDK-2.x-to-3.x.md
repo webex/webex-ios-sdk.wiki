@@ -161,7 +161,7 @@ webex.phone.dial("coworker@example.com", option: MediaOption.audioVideo(local: .
 ```
 ### New syntax
 ```swift
-        let authenticator = JWTAuthenticator()
+    let authenticator = JWTAuthenticator()
     let webex = Webex(authenticator: authenticator)
     webex.enableConsoleLogger = true 
     webex.logLevel = .debug // Highly recommended to make this end-user configurable incase you need to get detailed logs.
