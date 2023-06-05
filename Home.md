@@ -31,7 +31,7 @@
 * [Setting App Group](https://github.com/webex/webex-ios-sdk/wiki/Setting-App-Group)
 * [Broadcast Upload Extension for Screen Sharing](https://github.com/webex/webex-ios-sdk/wiki/Broadcast-Upload-Extension-for-Screen-Sharing)
 * [Screen Sharing Set View](https://github.com/webex/webex-ios-sdk/wiki/Screen-Sharing-Set-View)
-
+* [Screen Sharing Optimization](https://github.com/webex/webex-ios-sdk/wiki/ScreenShare-Optimization)
 ### Meeting Enhancements
 * [Wait in Lobby](https://github.com/webex/webex-ios-sdk/wiki/Wait-in-Lobby)
 * [Media Quality Indicator](https://github.com/webex/webex-ios-sdk/wiki/Media-Quality-Indicator)
