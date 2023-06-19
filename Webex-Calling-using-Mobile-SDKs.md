@@ -197,7 +197,7 @@ call.hangup(completionHandler: { error in
 ## Incoming call handling
 
 Webex calling for incoming calls is designed to be delivered using APNS or FCM push channels on mobile devices (iOS and Android respectively). This enables the app to retrieve incoming calls when the app is in the foreground, background, or killed state. The following diagram gives an overview on how incoming call notifications are delivered:
-![Webex Calling Incoming call overview](https://github.com/webex/webex-ios-sdk-example/blob/397dc65ca432543c22694b45c85b68f4e4cec8e5/images/wxc_incoming_call.png)
+![Webex Calling Incoming call overview](https://github.com/webex/webex-ios-sdk-example/blob/305448b4c10b7de7e2655304d8967cbd946ac595/images/wxc_incoming_call.png)
 
 As shown in above diagram, an application needs to use the APIs provided by SDK to set push tokens, process push messages, and receive call notification.
 
@@ -347,7 +347,7 @@ A few key events are:
 
 
 Incoming call sequence diagram:
-![Incoming call sequence diagram](https://github.com/webex/webex-ios-sdk-example/blob/397dc65ca432543c22694b45c85b68f4e4cec8e5/images/ios_sequence_diagram.png)
+![Incoming call sequence diagram](https://github.com/webex/webex-ios-sdk-example/blob/305448b4c10b7de7e2655304d8967cbd946ac595/images/ios_sequence_diagram.png)
 
 
 ## Phone services sign in/sign out APIs
