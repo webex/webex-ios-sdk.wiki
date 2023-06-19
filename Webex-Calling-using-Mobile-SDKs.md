@@ -2,7 +2,7 @@
 
 Webex Calling is a cloud-based phone system offered as part of Webex by Cisco that enables users to make and receive calls. With the new webex mobile SDK it is now possible to add calling capabilities to your own app. 
 
-This feature is available in SDK version 3.8.0 as a beta release for limited audience.
+This feature is available in SDK version 3.9.1 onwards.
 
 ## License requirements
 A Webex Calling Professional license is required for using webex calling features in the mobile SDK. Please contact sales at https://pricing.webex.com/in/en/ or our support team at https://developer.webex.com/support for more information.
@@ -12,7 +12,7 @@ Make sure you meet the following prerequisites before using the SDK calling feat
 * Register an app in the Developer Portal as described in the following [link](https://github.com/webex/webex-ios-sdk/wiki/App-Registration-for-Mobile-SDK-3.x).
 * Follow the steps to integrate the SDK into your Android app as described in the following [link](https://github.com/webex/webex-ios-sdk/wiki/Integrating-SDK-with-App).
 * For Webex Mobile SDK initialization and OAuth-based login configuration, refer to the first example in this [link](https://github.com/webex/webex-ios-sdk/wiki/Basic-Usage). 
-* Incoming calls for Webex Calling are handled using APNS (Apple Push Notification Service) for iOS and FCM (Firebase Cloud Messaging) for Android. The APNS .p8 file and/or FCM server key from Firebase console, as well as the app ID, and the key ID (iOS only) need to be shared with the Webex developer support team so that the app can be provisioned on the backend. 
+* Incoming calls for Webex Calling are delivered through webhook for mobile apps with SDK integrations. Org admin can create a [firehose webhook](https://developer.webex.com/docs/api/guides/webhooks#the-firehose-webhook) with resource as "telephony_push" and event as "updated". Once a webhook payload is received in customer's backend server it should be extracted and passed on to mobile app for further processing. Contents that needs to be passed to mobile app is detailed in further section. Normally these are delivered from customer's backend server to their mobile app integrating SDK through APNS(Apple Push Notification Service) or FCM (Firebase Cloud Messaging)
 
 ## Basic usage guide
 
@@ -196,24 +196,42 @@ call.hangup(completionHandler: { error in
 
 ## Incoming call handling
 
-Webex calling for incoming calls is designed to be delivered using APNS or FCM push channels on mobile devices (iOS and Android respectively). This enables the app to retrieve incoming calls when the app is in the foreground, background, or killed state. The following diagram gives an overview on how incoming call notifications are delivered:
+Webex calling for incoming calls is designed to be delivered for SDK integrations through webhook. By registering a webhook, developer can specify a `targetUrl` of their server backend that can receive and dispatch required payload to mobile apps. Typically, APNS or FCM push channels are used to deliver the payload. This enables the app to retrieve incoming calls when the app is in the foreground, background, or killed state. 
+The following diagram gives an overview on how incoming call notifications are delivered:
 ![Webex Calling Incoming call overview](https://github.com/webex/webex-ios-sdk-example/blob/305448b4c10b7de7e2655304d8967cbd946ac595/images/wxc_incoming_call.png)
 
-As shown in above diagram, an application needs to use the APIs provided by SDK to set push tokens, process push messages, and receive call notification.
 
+Below are the steps that outline how to get a Webex calling payload through webhook through developer's backend. ANPS or FCM push channel is assumed for illustration.
+* Org admin creates a [firehose webhook](https://developer.webex.com/docs/api/guides/webhooks#the-firehose-webhook) using below once.
+```json
+    {
+    "name": "Webex Calling XYZ Firehose",
+    "targetUrl": "https://example.com/message-events", // Server url of backend server that can receive the webhook notification
+    "resource": "telephony_push",
+    "event": "updated"
+    }
+```
+* After successful login into mobile app that integrates SDK, application would send the Person Id and APNS or FCM token to their backend server and store it. Person Id would be required to look up a webex user when backend gets a webhook notification and push tokens is used to dispatch push notification. `getMe()` returns data that has personId. 
+```swift
+    webex.people.getMe(completionHandler: { [weak self] in
+        switch $0 {
+        case .success(let user):
+            let personId = user.encodedId
+        case .failure(let error):
+            //Error getting current user
+        }
+    })
+```
 **NOTE:** 
 To setup Apple Push Notification Service on your iOS app refer this [link](https://developer.apple.com/documentation/usernotifications/registering_your_app_with_apns).
 
 To handle the VoIP type notification you'll need to setup CallKit in your app, refer this [link](https://developer.apple.com/documentation/callkit).
 
+* When backend server would get a webhook notification which is a json payload for incoming call. Root level key in json payload would have resource as "telephony_push". Server would retrieve the tokens for the user for whom this call is to be notified using "actorId" field at root level of json. Server should extract the json under data->apnsPayload and data->fcmPayload and dispatch apnsPayload to iOS devices and fcmPayload to android devices if any. Payload should not be altered. For APNS a voip notification can be sent.
 
-1. On successful login or whenever application receives new device token or VoIP token, it needs to be set using `webex.phone.setPushTokens` API.
+* Once the application receives the FCM or APNS payload, It should be passed to the SDK API. Further steps are detailed below.
 
-```swift
-webex.phone.setPushTokens(bundleId: "bundleid", deviceId: UIDevice.current.identifierForVendor?.uuidString ?? "", deviceToken: deviceToken, voipToken: voipToken)
-```
-
-2. Webex incoming call payload is of type data message with custom keys. These would be delivered to `PKPushRegistryDelegate` class `didReceiveIncomingPushWith` function implemented by the application. Once the message is received it needs to be set towards SDK for processing. Application needs to check if the webex SDK is initialized and authorization is successful and also set a incoming call listener before processing the message.
+1. Webex incoming call payload is of type data message with custom keys. These would be delivered to `PKPushRegistryDelegate` class `didReceiveIncomingPushWith` function implemented by the application. Once the message is received it needs to be set towards SDK for processing. Application needs to check if the webex SDK is initialized and authorization is successful and also set an incoming call listener before processing the message.
 
 ```swift
 if type == .voIP {
@@ -288,9 +306,9 @@ func application(_ application: UIApplication, didReceiveRemoteNotification user
     }
 }
 ```
-The application will receive a incoming `Call` object in the observer `Phone.IncomingCallListener` set towards the SDK using `webex.phone.setIncomingCallListener`.
+The application will receive an incoming `Call` object in the observer `Phone.IncomingCallListener` set towards the SDK using `webex.phone.setIncomingCallListener`.
 
-3. The call can be answered using `answer` API.
+2. The call can be answered using `answer` API.
 
 ```swift
 call.answer(option: MediaOption.audioOnly(), completionHandler: { error in
@@ -300,7 +318,7 @@ call.answer(option: MediaOption.audioOnly(), completionHandler: { error in
 })
 ```
 
-4. An incoming call can be declined using `reject` API.
+3. An incoming call can be declined using `reject` API.
 
 ```swift
 call?.reject(completionHandler: { error in
@@ -314,17 +332,7 @@ call?.reject(completionHandler: { error in
 
 ### Incoming call push events
 
-The following push events are sent from the Webex Calling Server. The type of message is denoted in the `type` field of the payload:
-1. `NewCall` - Indicates a new incoming call 
-2. `CallUpd` - Possible values for `reason`:
-a. `call_answered_alt_location` - Call was answered on another location by a user.
-b. `abandoned` -  Call was terminated by the caller.
-c. `ring_no_answer` - Call was redirected to service like Voice messaging.
-3. `Dereg` - Possible values for `reason`:
-a. `DeviceTokenLimitExceeded` - Indicates that maximum count of Push registrations has been reached and the oldest device registration belonging to this device is removed.
-b. `RegistrationFailed` - Indicates a Push registration failure.
-4. `MWI` - Indicates a voicemail update.
-5. `RngSplsh` - Indicates an incoming call is being redirected because modes like DND is set.
+"telephony_push" events from webhook is for `NewCall` type notifications which signifies a new incoming call for a particular user.
 
 You can set  a Call observer to get certain call state changes.
 ```swift
@@ -339,16 +347,20 @@ call.onDisconnected = { reason in
 call.onRinging = {
     // Indicates call is placed and is in ringing state
 }
+
+call.onInfoChanged = {
+    // Indicates call info is updated
+    // call.externalTrackingId can be used here to retrieve tracking id.
+}
 ```
 A few key events are:
 1. `onRinging` : Indicates that a call is placed and the remote participant's device is in the ringing state. An application can play a ring tone here.
 2. `onConnected` : Indicates that a call is successfully established. If a ring tone was playing, the application can stop it with this event. An application can show an appropriate in-call UI.
 3. `onDisconnected` : Indicates call is disconnected. The CallDisconnectedEvent event param has a `call` object of the disconnected call. This event is also notified if the call is answered on a different device by the same user or by a different user belonging to same hunt group. In such cases, if the incoming call notification is shown by the application then it needs to be dismissed.
-
+4. `onInfoChanged` : Indicates call details or object id updated.
 
 Incoming call sequence diagram:
 ![Incoming call sequence diagram](https://github.com/webex/webex-ios-sdk-example/blob/305448b4c10b7de7e2655304d8967cbd946ac595/images/ios_sequence_diagram.png)
-
 
 ## Phone services sign in/sign out APIs
 Applications can sign out of only Webex calling phone services to stop receiving and making calls while users are still able to use other functionality such as messaging and meeting.
@@ -391,4 +403,10 @@ The following API can be used to check the user's calling type, in this case, We
 if(webex.phone.getCallingType() == Phone.CallingType.WebexCalling){
     // Indicates Webex Calling is supported for signed in user
 }
+```
+
+## Get External tracking Id
+To log and track metrics application can use below API to retrieve a tracking Id. Please note this is only available after `onInfoChanged` callback in CallObserver is notified.
+```swift
+    call.externalTrackingId
 ```
