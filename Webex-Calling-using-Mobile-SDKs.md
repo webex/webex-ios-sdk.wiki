@@ -14,6 +14,8 @@ Make sure you meet the following prerequisites before using the SDK calling feat
 * For Webex Mobile SDK initialization and OAuth-based login configuration, refer to the first example in this [link](https://github.com/webex/webex-ios-sdk/wiki/Basic-Usage). 
 * Incoming calls for Webex Calling are delivered through webhook for mobile apps with SDK integrations. Org admin can create a [firehose webhook](https://developer.webex.com/docs/api/guides/webhooks#the-firehose-webhook) with resource as "telephony_push" and event as "updated". Once a webhook payload is received in customer's backend server it should be extracted and passed on to mobile app for further processing. Contents that needs to be passed to mobile app is detailed in further section. Normally these are delivered from customer's backend server to their mobile app integrating SDK through APNS(Apple Push Notification Service) or FCM (Firebase Cloud Messaging)
 
+**Note: Webhook events on telephony_push would be available shortly**
+
 ## Basic usage guide
 
 ### 1. Registering for callbacks
@@ -208,7 +210,8 @@ Below are the steps that outline how to get a Webex calling payload through webh
     "name": "Webex Calling XYZ Firehose",
     "targetUrl": "https://example.com/message-events", // Server url of backend server that can receive the webhook notification
     "resource": "telephony_push",
-    "event": "updated"
+    "event": "updated",
+    "ownedBy" : "org"
     }
 ```
 * After successful login into mobile app that integrates SDK, application would send the Person Id and APNS or FCM token to their backend server and store it. Person Id would be required to look up a webex user when backend gets a webhook notification and push tokens is used to dispatch push notification. `getMe()` returns data that has personId. 
