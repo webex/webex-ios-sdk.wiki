@@ -95,6 +95,24 @@ Here are some examples of how to use the iOS SDK in your app.
     ```
 
 4. Make an outgoing call:
+    Use the `webex.phone.dialPhoneNumber()` api to dial phone numbers. Incase of meeting links, spaces, meeting numbers, sip uris and email addresses, you can use the regular `webex.phone.dial()` api. If you use `webex.phone.dialPhoneNumber()`to dial anything other than phone numbers, you will get a call failure with **INVALID_API_ERROR**. e.g:
+    
+     ```swift 
+        webex.phone.dialPhoneNumber("+1800123456", option: MediaOption.audioVideo(local: ..., remote: ...)) { result in
+        switch result {
+        case .success(let call):
+            call.onConnected = {
+                // ...
+            }
+            call.onDisconnected = { reason in
+                // ...
+            }
+        case .failure(let error):
+            // failure
+        }
+    }
+
+    ```
 
     ```swift
     webex.phone.dial("coworker@example.com", option: MediaOption.audioVideo(local: ..., remote: ...)) { result in
