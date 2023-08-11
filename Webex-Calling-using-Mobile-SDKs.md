@@ -14,8 +14,6 @@ Make sure you meet the following prerequisites before using the SDK calling feat
 * For Webex Mobile SDK initialization and OAuth-based login configuration, refer to the first example in this [link](https://github.com/webex/webex-ios-sdk/wiki/Basic-Usage). 
 * Incoming calls for Webex Calling are delivered through webhook for mobile apps with SDK integrations. Org admin can create a [firehose webhook](https://developer.webex.com/docs/api/guides/webhooks#the-firehose-webhook) with resource as "telephony_push" and event as "updated". Once a webhook payload is received in customer's backend server it should be extracted and passed on to mobile app for further processing. Contents that needs to be passed to mobile app is detailed in further section. Normally these are delivered from customer's backend server to their mobile app integrating SDK through APNS(Apple Push Notification Service) or FCM (Firebase Cloud Messaging)
 
-**Note: Webhook events on telephony_push would be available shortly**
-
 ## Basic usage guide
 
 ### 1. Registering for callbacks
@@ -72,9 +70,11 @@ if (phoneServicesStatus == UCLoginServerConnectionStatus.Connected) {
 
 ### 3. Place an outgoing call
 
-Once the phone services are ready, an outgoing call can be placed to any Webex calling or PSTN number. Typically, an application displays a dial pad UI to capture the phone number entered by a user. That phone number is then passed to the `webex.phone.dial` API. The dial API, if successful, provides a `Call` object. Use the `Call` object for further actions such as hangup, hold/resume, merge, transfer and many more. There are also certain call events that are emitted during the call for which an observer can be set:
-```swift 
-webex.phone.dial("+1800123456", option: MediaOption.audioOnly()) { result in
+Once the phone services are ready, an outgoing call can be placed to any Webex calling or PSTN number. Once you're successfully connected to phone services, You can start making calls using the `webex.phone.dialPhoneNumber` api. This api should be used to dial **only phone numbers**. Incase of meeting links, spaces, meeting numbers, sip uris and email addresses, you can use the regular `webex.phone.dial` api. If you use `webex.phone.dialPhoneNumber`to dial anything other than phone numbers, you will get a call failure with **invalidApiError**.
+ Typically, an application displays a dial pad UI to capture the phone number entered by a user. That phone number is then passed to the `webex.phone.dialPhoneNumber` API. The dial API, if successful, provides a `Call` object. Use the `Call` object for further actions such as hangup, hold/resume, merge, transfer and many more. There are also certain call events that are emitted during the call for which an observer can be set:
+
+ ``swift 
+webex.phone.dialPhoneNumber("+1800123456", option: MediaOption.audioOnly()) { result in
     switch result {
     case .success(let call):
         call.onConnected = {
@@ -200,7 +200,7 @@ call.hangup(completionHandler: { error in
 
 Webex calling for incoming calls is designed to be delivered for SDK integrations through webhook. By registering a webhook, developer can specify a `targetUrl` of their server backend that can receive and dispatch required payload to mobile apps. Typically, APNS or FCM push channels are used to deliver the payload. This enables the app to retrieve incoming calls when the app is in the foreground, background, or killed state. 
 The following diagram gives an overview on how incoming call notifications are delivered:
-![Webex Calling Incoming call overview](https://github.com/webex/webex-ios-sdk-example/blob/305448b4c10b7de7e2655304d8967cbd946ac595/images/wxc_incoming_call.png)
+![Webex Calling Incoming call overview](images/wxc_incoming_call.png)
 
 
 Below are the steps that outline how to get a Webex calling payload through webhook through developer's backend. ANPS or FCM push channel is assumed for illustration.
@@ -210,8 +210,7 @@ Below are the steps that outline how to get a Webex calling payload through webh
     "name": "Webex Calling XYZ Firehose",
     "targetUrl": "https://example.com/message-events", // Server url of backend server that can receive the webhook notification
     "resource": "telephony_push",
-    "event": "updated",
-    "ownedBy" : "org"
+    "event": "updated"
     }
 ```
 * After successful login into mobile app that integrates SDK, application would send the Person Id and APNS or FCM token to their backend server and store it. Person Id would be required to look up a webex user when backend gets a webhook notification and push tokens is used to dispatch push notification. `getMe()` returns data that has personId. 
@@ -363,7 +362,7 @@ A few key events are:
 4. `onInfoChanged` : Indicates call details or object id updated.
 
 Incoming call sequence diagram:
-![Incoming call sequence diagram](https://github.com/webex/webex-ios-sdk-example/blob/305448b4c10b7de7e2655304d8967cbd946ac595/images/ios_sequence_diagram.png)
+![Incoming call sequence diagram](images/ios_sequence_diagram.png)
 
 ## Phone services sign in/sign out APIs
 Applications can sign out of only Webex calling phone services to stop receiving and making calls while users are still able to use other functionality such as messaging and meeting.
