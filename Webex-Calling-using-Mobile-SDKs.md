@@ -72,9 +72,10 @@ if (phoneServicesStatus == UCLoginServerConnectionStatus.Connected) {
 
 ### 3. Place an outgoing call
 
-Once the phone services are ready, an outgoing call can be placed to any Webex calling or PSTN number. Typically, an application displays a dial pad UI to capture the phone number entered by a user. That phone number is then passed to the `webex.phone.dial` API. The dial API, if successful, provides a `Call` object. Use the `Call` object for further actions such as hangup, hold/resume, merge, transfer and many more. There are also certain call events that are emitted during the call for which an observer can be set:
+Once the phone services are ready, an outgoing call can be placed to any Webex calling or PSTN number. Once you're successfully connected to phone services, You can start making calls using the `webex.phone.dialPhoneNumber` api. This api should be used to dial **only phone numbers**. Incase of meeting links, spaces, meeting numbers, sip uris and email addresses, you can use the regular `webex.phone.dial` api. If you use `webex.phone.dialPhoneNumber`to dial anything other than phone numbers, you will get a call failure with **invalidApiError**.
+ Typically, an application displays a dial pad UI to capture the phone number entered by a user. That phone number is then passed to the `webex.phone.dialPhoneNumber` API. The dial API, if successful, provides a `Call` object. Use the `Call` object for further actions such as hangup, hold/resume, merge, transfer and many more. There are also certain call events that are emitted during the call for which an observer can be set:
 ```swift 
-webex.phone.dial("+1800123456", option: MediaOption.audioOnly()) { result in
+webex.phone.dialPhoneNumber("+1800123456", option: MediaOption.audioOnly()) { result in
     switch result {
     case .success(let call):
         call.onConnected = {
