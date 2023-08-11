@@ -82,10 +82,10 @@ To get started developer need to first login to CUCM and then wait for Phone Ser
         }
     ```
 
-5. Once you're successfully connected, You can start making calls as usual using either a PSTN number or a sip uri using the regular `webex.phone.dial()` api e.g:
+5. Once you're successfully logged in, You can start making calls as usual using either a PSTN number or a sip uri. Use the `webex.phone.dialPhoneNumber()` api to dial phone numbers. Incase of meeting links, spaces, meeting numbers, sip uris and email addresses, you can use the regular `webex.phone.dial()` api. e.g:
     ```swift 
         let mediaOption = MediaOption.audioOnly()
-        webex.phone.dial("+1800123456", option: mediaOption) { result in
+        webex.phone.dialPhoneNumber("+1800123456", option: mediaOption) { result in
             switch result {
                 case .success(let call):
                     // Call started successfully
