@@ -1,4 +1,3 @@
-# Webex iOS SDK v3.0 CUCM Usage Guide
 Using the Cisco Webex iOS SDK v3.0, you can place, receive, transfer and merge CUCM calls.
 
 To get started developer need to first login to CUCM and then wait for Phone Services to get connected, once both steps are successful, you are good to start enjoying features of CUCM.
