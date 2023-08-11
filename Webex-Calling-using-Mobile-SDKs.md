@@ -87,7 +87,7 @@ webex.phone.dialPhoneNumber("+1800123456", option: MediaOption.audioOnly()) { re
         //call failure
     } 
 }
-```  
+```
 
 ### 4. Mute or unmute a call
 
