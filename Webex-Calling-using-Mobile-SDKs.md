@@ -204,7 +204,7 @@ The following diagram gives an overview on how incoming call notifications are d
 ![Webex Calling Incoming call overview](https://github.com/webex/webex-ios-sdk-example/blob/305448b4c10b7de7e2655304d8967cbd946ac595/images/wxc_incoming_call.png)
 
 
-Below are the steps that outline how to get a Webex calling payload through webhook through developer's backend. ANPS or FCM push channel is assumed for illustration.
+Below are the steps that outline how to get a Webex calling payload through webhook through developer's backend. APNS or FCM push channel is assumed for illustration.
 * Org admin creates a [firehose webhook](https://developer.webex.com/docs/api/guides/webhooks#the-firehose-webhook) using below once.
 ```json
     {
