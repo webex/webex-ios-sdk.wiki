@@ -141,6 +141,7 @@ call.startAssociatedCall(dialNumber: "+1800123457", associationType: .Merge, isA
 // Merge call
 newCall.mergeCall(targetCallId: oldCall.callId)
 ```
+**NOTE:** Adding a participant is also supported when already 2 calls are active. This enables the user to add a participant to one of the call while other call in the queue is in hold state.
 
 ### 7. Assisted transfers
 
@@ -167,6 +168,7 @@ call.startAssociatedCall(dialNumber: "+1800123457", associationType: .Transfer, 
 // Transfer call
 oldCall.transferCall(toCallId: newCall.callId)
 ```
+**NOTE:** Assisted transfer is also supported when already 2 calls are active. This enables the user to consult transfer one of the calls and resume the other call in queue.
 
 ### 8. Direct transfers
 
@@ -365,6 +367,20 @@ A few key events are:
 
 Incoming call sequence diagram:
 ![Incoming call sequence diagram](https://github.com/webex/webex-ios-sdk-example/blob/305448b4c10b7de7e2655304d8967cbd946ac595/images/ios_sequence_diagram.png)
+
+## Limit on number of Incoming Calls
+
+Mobile SDK supports a maximum of 2 incoming calls. 3rd incoming call is ignored/silently dimissed. At any moment only one call can be in resumed state. 
+Typical flow in the application for 2 incoming calls is as follows:
+* Application gets an incoming call notification
+* Notification is shown to the user and user accepts the call
+* Application gets another incoming call notification
+* Notification of the new call is shown to the user
+* If user accepts the new call, existing call is put on hold and new call is answered. 
+  * Calls can be switched between hold and resume state as needed. 
+  * Calls can also be hungup using their respective call object.
+  * Application needs to handle the events notified by individual CallObserver and update UI accordingly
+* If user rejects the new call, new call is rejected and existing call continues to remains active
 
 ## Phone services sign in/sign out APIs
 Applications can sign out of only Webex calling phone services to stop receiving and making calls while users are still able to use other functionality such as messaging and meeting.

@@ -42,3 +42,6 @@
 ### Advanced Calling Features
 * [Noise Removal for Incoming PSTN Calls](https://github.com/webex/webex-ios-sdk/wiki/Noise-Removal-for-Incoming-PSTN-Calls)
 * [Video enabled in Control Hub](https://github.com/webex/webex-ios-sdk/wiki/Video-Enabled-in-Control-Hub)
+* [Closed Captions](https://github.com/webex/webex-ios-sdk/wiki/Closed-Captions)
+### Person API's
+* [Presence Status APIs](https://github.com/webex/webex-ios-sdk/wiki/Presence-Staus)
