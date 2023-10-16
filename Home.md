@@ -20,6 +20,7 @@
 * [Set Bandwidth for App](https://github.com/webex/webex-ios-sdk/wiki/Set-Bandwidth-for-App)
 * [Advanced Camera APIs](https://github.com/webex/webex-ios-sdk/wiki/Advanced-Camera-APIs)
 * [1080p Resolution Support](https://github.com/webex/webex-ios-sdk/wiki/1080p-Resolution-Support)
+* [Closed Captions](https://github.com/webex/webex-ios-sdk/wiki/Closed-Captions)
 
 ### Multi Stream Support
 * [Multi Stream in SDK 2.8 Using Aux Streams](https://github.com/webex/webex-ios-sdk/wiki/Multi-Stream-in-SDK-2.8-Using-Aux-Streams)
@@ -42,6 +43,5 @@
 ### Advanced Calling Features
 * [Noise Removal for Incoming PSTN Calls](https://github.com/webex/webex-ios-sdk/wiki/Noise-Removal-for-Incoming-PSTN-Calls)
 * [Video enabled in Control Hub](https://github.com/webex/webex-ios-sdk/wiki/Video-Enabled-in-Control-Hub)
-* [Closed Captions](https://github.com/webex/webex-ios-sdk/wiki/Closed-Captions)
 ### Person API's
 * [Presence Status APIs](https://github.com/webex/webex-ios-sdk/wiki/Presence-Staus)
