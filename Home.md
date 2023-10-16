@@ -20,7 +20,6 @@
 * [Set Bandwidth for App](https://github.com/webex/webex-ios-sdk/wiki/Set-Bandwidth-for-App)
 * [Advanced Camera APIs](https://github.com/webex/webex-ios-sdk/wiki/Advanced-Camera-APIs)
 * [1080p Resolution Support](https://github.com/webex/webex-ios-sdk/wiki/1080p-Resolution-Support)
-* [Closed Captions](https://github.com/webex/webex-ios-sdk/wiki/Closed-Captions)
 
 ### Multi Stream Support
 * [Multi Stream in SDK 2.8 Using Aux Streams](https://github.com/webex/webex-ios-sdk/wiki/Multi-Stream-in-SDK-2.8-Using-Aux-Streams)
@@ -33,6 +32,7 @@
 * [Broadcast Upload Extension for Screen Sharing](https://github.com/webex/webex-ios-sdk/wiki/Broadcast-Upload-Extension-for-Screen-Sharing)
 * [Screen Sharing Set View](https://github.com/webex/webex-ios-sdk/wiki/Screen-Sharing-Set-View)
 * [Screen Sharing Optimization](https://github.com/webex/webex-ios-sdk/wiki/ScreenShare-Optimization)
+
 ### Meeting Enhancements
 * [Wait in Lobby](https://github.com/webex/webex-ios-sdk/wiki/Wait-in-Lobby)
 * [Media Quality Indicator](https://github.com/webex/webex-ios-sdk/wiki/Media-Quality-Indicator)
@@ -40,8 +40,11 @@
 * [Real Time Transcription](https://github.com/webex/webex-ios-sdk/wiki/Real-Time-Transcription)
 * [Breakout Sessions](https://github.com/webex/webex-ios-sdk/wiki/Breakout-Sessions)
 * [Unified Space Meetings](https://github.com/webex/webex-ios-sdk/wiki/Unified-Space-Meetings)
+* [Closed Captions](https://github.com/webex/webex-ios-sdk/wiki/Closed-Captions)
+
 ### Advanced Calling Features
 * [Noise Removal for Incoming PSTN Calls](https://github.com/webex/webex-ios-sdk/wiki/Noise-Removal-for-Incoming-PSTN-Calls)
 * [Video enabled in Control Hub](https://github.com/webex/webex-ios-sdk/wiki/Video-Enabled-in-Control-Hub)
+
 ### Person API's
 * [Presence Status APIs](https://github.com/webex/webex-ios-sdk/wiki/Presence-Status)
