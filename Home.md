@@ -39,7 +39,6 @@
 * [Virtual Background](https://github.com/webex/webex-ios-sdk/wiki/Virtual-Background)
 * [Real Time Transcription](https://github.com/webex/webex-ios-sdk/wiki/Real-Time-Transcription)
 * [Breakout Sessions](https://github.com/webex/webex-ios-sdk/wiki/Breakout-Sessions)
-* [Unified Space Meetings](https://github.com/webex/webex-ios-sdk/wiki/Unified-Space-Meetings)
 * [Closed Captions](https://github.com/webex/webex-ios-sdk/wiki/Closed-Captions)
 
 ### Advanced Calling Features
