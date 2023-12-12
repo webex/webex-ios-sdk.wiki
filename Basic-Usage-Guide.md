@@ -392,3 +392,12 @@ NOTE: Screen sharing will only work using v3 SDK with the latest `WebexBroadcast
     ```swift
     webex.phone.audioBNRMode = .HP
     ```
+
+20. Get the supported product mode capability for the current user
+
+    ```swift
+    let capability: ProductCapability = webex.people.getProductCapability()
+    let hasCalling = capability.isCallingSupported
+    let hasMeeting = capability.isMeetingSupported
+    let hasMessaging = capability.isMessagingSupported
+    ```
