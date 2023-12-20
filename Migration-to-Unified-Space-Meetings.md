@@ -4,6 +4,8 @@ In Webex, meetings can be broadly classified into Webex Meetings and Space Meeti
 
 Goal of improved meetings in a space is to provide a single meeting experience which is a superset of Webex Meeting and Space Meetings. Meeting experience would be same regardless of how the meeting is joined or where it is scheduled from.
 
+**Note:** This new behavior change would be applicable from upcoming January 2024, 3.11.0 release onwards.
+
 # New key behavior changes in space meetings
 
 * Dynamic meeting ID and URL. URL includes /MTID. This makes concurrent meetings by different hosts in the same space possible. 
@@ -181,7 +183,7 @@ If the participant is the creator of the meeting then host pin can be empty in t
  A participant can be made host using below API. Only a host can make another participant host. Participant Id can be obtained from `CallMembership` object.
 
  ```swift
-    call.assignModerator("participantId", completionHandler: { result in
+    call.makeHost("participantId", completionHandler: { result in
         switch result {
         case .success():
             // Success. Do necessary handling
@@ -197,7 +199,7 @@ A participant can be invited to the meeting using below API. Only a host can inv
 
 
 ```swift
-    call.addGuest(guest: "user@email.com") {  result in
+    call.inviteParticipant(guest: "user@email.com") {  result in
         switch result {
         case .success():
             // Success. Do necessary handling
@@ -209,4 +211,4 @@ A participant can be invited to the meeting using below API. Only a host can inv
 
 ## Webex assistant and more
 
-Once you have migrated to this new meetings experience, features like real time transcription, closed captions, etc can be used. Please refer to the [Real Time Transcription](https://github.com/webex/webex-ios-sdk/wiki/Real-Time-Transcription) and [Closed Captions](https://github.com/webex/webex-ios-sdk/wiki/Closed-Captions) documents for more details.
+Once you have migrated to this new meetings experience, features like real time transcription, closed captions, etc can be used. Please refer to the [Real Time Transcription](Real-time-transcription.md) and [Closed Captions](Closed-captions.md) documents for more details.
