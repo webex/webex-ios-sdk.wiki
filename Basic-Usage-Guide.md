@@ -162,7 +162,7 @@ Here are some examples of how to use the iOS SDK in your app.
     }
     ```
 
-7. Make an space call:
+7. Make a space call:
 
     ```swift
     webex.phone.dial(spaceId, option: MediaOption.audioVideo(local: ..., remote: ...)) { result in
@@ -189,6 +189,7 @@ Here are some examples of how to use the iOS SDK in your app.
         }
     }
     ```
+NOTE: Creating an instant meeting by dialing into a space is deprecated. A meeting can be created using the meetings endpoint and can be joined in SDK client using the meeting link or meeting ID.
 
 8. Screen share (view only):
 
