@@ -16,6 +16,7 @@
 * [Messaging APIs](https://github.com/webex/webex-ios-sdk/wiki/Messaging-APIs)
 
 ### Meeting APIs
+* [Migration to Unified Space Meetings](https://github.com/webex/webex-ios-sdk/wiki/Migration-to-Unified-Space-Meetings)
 * [Group Call](https://github.com/webex/webex-ios-sdk/wiki/Group-Call)
 * [Set Bandwidth for App](https://github.com/webex/webex-ios-sdk/wiki/Set-Bandwidth-for-App)
 * [Advanced Camera APIs](https://github.com/webex/webex-ios-sdk/wiki/Advanced-Camera-APIs)
