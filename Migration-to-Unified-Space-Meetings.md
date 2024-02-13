@@ -168,7 +168,7 @@ When joining a meeting using a meeting link, password is not required. Such a pa
 If the participant is the creator of the meeting then host pin can be empty in the reclaimHost API.
 
 ```swift
-    call.reclaimHost("123456", completionHandler: { result in
+    call.reclaimHost(hostKey: "123456", completionHandler: { result in
         switch result {
         case .success():
             // Success. Do necessary handling
@@ -183,7 +183,7 @@ If the participant is the creator of the meeting then host pin can be empty in t
  A participant can be made host using below API. Only a host can make another participant host. Participant Id can be obtained from `CallMembership` object.
 
  ```swift
-    call.makeHost("participantId", completionHandler: { result in
+    call.makeHost(participantId: "participantId", completionHandler: { result in
         switch result {
         case .success():
             // Success. Do necessary handling
@@ -199,7 +199,7 @@ A participant can be invited to the meeting using below API. Only a host can inv
 
 
 ```swift
-    call.inviteParticipant(guest: "user@email.com") {  result in
+    call.inviteParticipant(participant: "user@email.com") {  result in
         switch result {
         case .success():
             // Success. Do necessary handling
