@@ -195,7 +195,7 @@ If the participant is the creator of the meeting then host pin can be empty in t
 
 ## Invite another participant
 
-A participant can be invited to the meeting using below API. Only a host can invite another participant. Participant can be invited using an email address.
+A participant can be invited to the meeting using below API. Only a host or co-host can invite another participant. Participant can be invited using an email address.
 
 
 ```swift
