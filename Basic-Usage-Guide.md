@@ -66,8 +66,33 @@ Here are some examples of how to use the iOS SDK in your app.
             }
         }
     ```
+3. Register for the WebexAuthDelegate instance to receive all authentication-related event callbacks.
 
-3. Use Webex service:
+    ```swift
+
+    public protocol WebexAuthDelegate: AnyObject {
+
+    /// This will notify when the user is logged out and re-login is required
+    ///
+    /// - since: 3.11.2
+    func onReLoginRequired()
+   }
+
+    ```
+    Usage: 
+
+    ```swift
+
+    extension AppDelegate: WebexAuthDelegate {
+        func onReLoginRequired() {
+            print("onReLoginRequired called")
+        }   
+    }
+
+    webex.authDelegate = UIApplication.shared.delegate as! AppDelegate
+
+    ```
+4. Use Webex service:
 
     ```swift
 
@@ -94,8 +119,8 @@ Here are some examples of how to use the iOS SDK in your app.
 
     ```
 
-4. Make an outgoing call:
-    Use the `webex.phone.dialPhoneNumber()` api to dial phone numbers. Incase of meeting links, spaces, meeting numbers, sip uris and email addresses, you can use the regular `webex.phone.dial()` api. If you use `webex.phone.dialPhoneNumber()`to dial anything other than phone numbers, you will get a call failure with **INVALID_API_ERROR**. e.g:
+5. Make an outgoing call:
+    Use the `webex.phone.dialPhoneNumber()` api to dial phone numbers. Incase of meeting links, meeting ids, spaces(only 1:1 spaces), meeting numbers, sip uris and email addresses, you can use the regular `webex.phone.dial()` api. If you use `webex.phone.dialPhoneNumber()`to dial anything other than phone numbers, you will get a call failure with **INVALID_API_ERROR**. e.g:
     
      ```swift 
         webex.phone.dialPhoneNumber("+1800123456", option: MediaOption.audioVideo(local: ..., remote: ...)) { result in
@@ -129,8 +154,7 @@ Here are some examples of how to use the iOS SDK in your app.
         }
     }
     ```
-
-5. Make an outgoing CUCM call:
+6. Make an outgoing CUCM call:
 
     ```swift
     webex.phone.dial("+1180012345", option: MediaOption.audioVideo(local: ..., remote: ...)) { result in
@@ -148,7 +172,7 @@ Here are some examples of how to use the iOS SDK in your app.
     }
     ```
 
-6. Receive a call:
+7. Receive a call:
 
     ```swift
     webex.phone.onIncoming = { call in
@@ -162,7 +186,7 @@ Here are some examples of how to use the iOS SDK in your app.
     }
     ```
 
-7. Make a space call:
+8. Make an space call:
 
     ```swift
     webex.phone.dial(spaceId, option: MediaOption.audioVideo(local: ..., remote: ...)) { result in
@@ -191,7 +215,7 @@ Here are some examples of how to use the iOS SDK in your app.
     ```
 NOTE: Creating an instant meeting by dialing into a space is deprecated. A meeting can be created using the meetings endpoint and can be joined in SDK client using the meeting link or meeting ID.
 
-8. Screen share (view only):
+9. Screen share (view only):
 
     ```swift
     var selfVideoView = MediaRenderView()
@@ -220,7 +244,7 @@ NOTE: Creating an instant meeting by dialing into a space is deprecated. A meeti
     ```
 NOTE: Screen sharing will only work using v3 SDK with the latest `WebexBroadcastExtensionKit`.
 
-9. Post a message:
+10. Post a message:
 
     ```swift
     let plain = "foo"
@@ -250,7 +274,7 @@ NOTE: Screen sharing will only work using v3 SDK with the latest `WebexBroadcast
     }
     ```
 
-10. Receive a message event:
+11. Receive a message event:
 
     ```swift
     webex.messages.onEvent = { messageEvent in
@@ -263,7 +287,7 @@ NOTE: Screen sharing will only work using v3 SDK with the latest `WebexBroadcast
     }
     ```
 
-11. send read receipt of a message
+12. send read receipt of a message
 
     ```swift
     webex.messages.markAsRead(spaceId: spaceId, messageId: messageId, completionHandler: { result in
@@ -276,7 +300,7 @@ NOTE: Screen sharing will only work using v3 SDK with the latest `WebexBroadcast
     })
     ```
 
-12. receive a membership event
+13. receive a membership event
 
     ```swift
     webex.memberships.onEvent = { membershipEvent in
@@ -293,7 +317,7 @@ NOTE: Screen sharing will only work using v3 SDK with the latest `WebexBroadcast
     }
     ```
 
-13. get read statuses of all memberships in a space
+14. get read statuses of all memberships in a space
 
     ```swift
     webex.memberships.listWithReadStatus(spaceId: spaceId, completionHandler: { response in
@@ -306,7 +330,7 @@ NOTE: Screen sharing will only work using v3 SDK with the latest `WebexBroadcast
     })
     ```
 
-14. receive a space event
+15. receive a space event
 
     ```swift
     webex.spaces.onEvent = { spaceEvent in
@@ -323,7 +347,7 @@ NOTE: Screen sharing will only work using v3 SDK with the latest `WebexBroadcast
     }
     ```
 
-15. get read status of a space for login user
+16. get read status of a space for login user
 
     ```swift
     webex.spaces.getWithReadStatus(spaceId: spaceId, completionHandler: { response in
@@ -345,7 +369,7 @@ NOTE: Screen sharing will only work using v3 SDK with the latest `WebexBroadcast
     })
     ```
 
-16. get meeting detail of a space
+17. get meeting detail of a space
 
     ```swift
     webex.spaces.getMeetingInfo(spaceId: spaceId, completionHandler: { result in
@@ -358,7 +382,7 @@ NOTE: Screen sharing will only work using v3 SDK with the latest `WebexBroadcast
     })
     ```
 
-17. get a list of spaces that have ongoing call
+18. get a list of spaces that have ongoing call
 
     ```swift
     webex.spaces.listWithActiveCalls(completionHandler: { result in
@@ -371,7 +395,7 @@ NOTE: Screen sharing will only work using v3 SDK with the latest `WebexBroadcast
     })
     ```
 
-18. Change the layout for the active speaker and other attendee composed video
+19. Change the layout for the active speaker and other attendee composed video
 
     ```swift
     let option: MediaOption = MediaOption.audioVideo(local: ..., remote: ...)
@@ -382,7 +406,7 @@ NOTE: Screen sharing will only work using v3 SDK with the latest `WebexBroadcast
     }
     ```
 
-19. Background Noise Removal(BNR)
+20. Background Noise Removal(BNR)
     
     19.1 Enable BNR
     ```swift
@@ -393,8 +417,7 @@ NOTE: Screen sharing will only work using v3 SDK with the latest `WebexBroadcast
     ```swift
     webex.phone.audioBNRMode = .HP
     ```
-
-20. Get the supported product mode capability for the current user
+21. Get the supported product mode capability for the current user
 
     ```swift
     let capability: ProductCapability = webex.people.getProductCapability()
