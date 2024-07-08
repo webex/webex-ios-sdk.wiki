@@ -21,6 +21,7 @@
 * [Set Bandwidth for App](https://github.com/webex/webex-ios-sdk/wiki/Set-Bandwidth-for-App)
 * [Advanced Camera APIs](https://github.com/webex/webex-ios-sdk/wiki/Advanced-Camera-APIs)
 * [1080p Resolution Support](https://github.com/webex/webex-ios-sdk/wiki/1080p-Resolution-Support)
+* [USB Camera Support on iPad](https://github.com/webex/webex-ios-sdk/wiki/USB-Camera-Support-on-iPad)
 
 ### Multi Stream Support
 * [Multi Stream in SDK 2.8 Using Aux Streams](https://github.com/webex/webex-ios-sdk/wiki/Multi-Stream-in-SDK-2.8-Using-Aux-Streams)
