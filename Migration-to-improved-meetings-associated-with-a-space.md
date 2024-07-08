@@ -209,6 +209,38 @@ A participant can be invited to the meeting using below API. Only a host or co-h
     }
 ```
 
+## Move Meeting
+We can also transfer the meeting to this device if the meeting is already joined on another device by setting the CompanionMode parameter in the MediaOption to `MoveMeeting`. The default value for the CompanionMode is `None`. The feature toggle "mobile-move-meeting-enabled" must be enabled for users to utilize the move meeting feature. The meeting must be on a converged site to use the move meeting feature.
+```swift
+webex.calendarMeetings.get(meetingId: meetingId) { result in
+    switch result {
+    case .success(let meeting):
+        guard let meeting = meeting else {
+            print("Unable to fetch meeting with id: \(meetingId)")
+            return
+        }
+    case .failure(let error):
+        print(error)
+    }
+}
+
+let isMoveMeetingPossible = meeting.isOngoingMeeting && webex.calendarMeetings.isMoveMeetingSupported(meetingId: meeting.meetingId))
+
+if(isMoveMeetingPossible) {
+    let option: MediaOption = MediaOption.audioOnly()
+    option.companionMode = .MoveMeeting
+    webex.phone.dial("meeting_id", option: option, completionHandler: {
+        result in
+        switch(result) {
+        case .success(let call):
+            //success
+        case.failure(let err):
+            //error
+        }
+    }
+}
+```
+
 ## Webex assistant and more
 
 Once you have migrated to this new meetings experience, features like real time transcription, closed captions, etc can be used. Please refer to the [Real Time Transcription](https://github.com/webex/webex-ios-sdk/wiki/Real-Time-Transcription) and [Closed Captions](https://github.com/webex/webex-ios-sdk/wiki/Closed-Captions) documents for more details.
