@@ -1,3 +1,5 @@
+# Capturing Audio Dump
+
 Troubleshooting audio issues within mobile applications that leverage the Webex Mobile SDK can be greatly aided by the use of audio dump files. These files provide developers with valuable information about the audio streams during calls or meetings, which can be analyzed to identify and resolve audio-related problems.
 
 ## Overview
