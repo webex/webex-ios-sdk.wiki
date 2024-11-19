@@ -5,6 +5,7 @@
 * [App Registration for Mobile SDK 3.x](https://github.com/webex/webex-ios-sdk/wiki/App-Registration-for-Mobile-SDK-3.x)
 * [iOS SDK 3.x Framework Size Reduction](https://github.com/webex/webex-ios-sdk/wiki/iOS-SDK-3.x-Framework-Size-Reduction)
 * [Troubleshooting Audio on Mobile SDKs](https://github.com/webex/webex-ios-sdk/wiki/Troubleshooting-Audio-on-Mobile-SDKs)
+* [Extracting SDK and WME logs](https://github.com/webex/webex-ios-sdk/wiki/Extracting-SDK-and-WME-logs)
 
 ### FedRAMP Support
 * [iOS SDK FedRAMP Environment](https://github.com/webex/webex-ios-sdk/wiki/iOS-SDK-FedRAMP-Environment)
