@@ -75,7 +75,7 @@ if (phoneServicesStatus == UCLoginServerConnectionStatus.Connected) {
 Once the phone services are ready, an outgoing call can be placed to any Webex calling or PSTN number. Once you're successfully connected to phone services, You can start making calls using the `webex.phone.dialPhoneNumber` api. This api should be used to dial **only phone numbers**. Incase of meeting links, spaces, meeting numbers, sip uris and email addresses, you can use the regular `webex.phone.dial` api. If you use `webex.phone.dialPhoneNumber`to dial anything other than phone numbers, you will get a call failure with **invalidApiError**.
  Typically, an application displays a dial pad UI to capture the phone number entered by a user. That phone number is then passed to the `webex.phone.dialPhoneNumber` API. The dial API, if successful, provides a `Call` object. Use the `Call` object for further actions such as hangup, hold/resume, merge, transfer and many more. There are also certain call events that are emitted during the call for which an observer can be set:
 ```swift 
-webex.phone.dialPhoneNumber("+1800123456", option: MediaOption.audioOnly()) { result in
+webex.phone.dialPhoneNumber("+", option: MediaOption.audioOnly()) { result in
     switch result {
     case .success(let call):
         call.onConnected = {
@@ -105,11 +105,19 @@ call?.sendingAudio = true
 
 To hold a call:
 ```swift
-call.holdCall(putOnHold: true)
+call.holdCall(putOnHold: true) { error in 
+  if(error != nil) {
+       // hold success
+  }
+}
 ```
 To resume a call:
 ```swift
-call.holdCall(putOnHold: false)
+call.holdCall(putOnHold: false) { error in 
+  if(error != nil) {
+       // resume success
+  }
+}
 ```
 To query the hold status of a call:
 ```swift
@@ -121,11 +129,15 @@ let isOnHold = call?.isOnHold()
 To add a participant to a call
 1. Put current active call on hold
 ```swift
-oldCall?.holdCall(putOnHold: true)
+oldCall?.holdCall(putOnHold: true) { error in 
+  if(error != nil) {
+       // hold success
+  }
+}
 ```
 2. Start a call with new participant's number that can be merged later. Application needs to show a dial pad and capture the new participant's number.
 ```swift
-call.startAssociatedCall(dialNumber: "+1800123457", associationType: .Merge, isAudioCall: true, completionHandler: { [weak self] result in
+call.startAssociatedCall(dialNumber: "+", associationType: .Merge, isAudioCall: true, completionHandler: { [weak self] result in
     switch result {
     case .success(let call):
         // Call association is successful
@@ -152,7 +164,7 @@ oldCall?.holdCall(putOnHold: true)
 ```
 2. Start a call with new participant's number that can be transferred later. Application needs to show a dial pad and capture the new participant's number.
 ```swift
-call.startAssociatedCall(dialNumber: "+1800123457", associationType: .Transfer, isAudioCall: true, completionHandler: { [weak self] result in
+call.startAssociatedCall(dialNumber: "+", associationType: .Transfer, isAudioCall: true, completionHandler: { [weak self] result in
     switch result {
     case .success(let call):
         // Call association is successful
