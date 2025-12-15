@@ -85,7 +85,7 @@ To get started developer need to first login to CUCM and then wait for Phone Ser
 5. Once you're successfully logged in, You can start making calls as usual using either a PSTN number or a sip uri. Use the `webex.phone.dialPhoneNumber()` api to dial phone numbers. Incase of meeting links, spaces, meeting numbers, sip uris and email addresses, you can use the regular `webex.phone.dial()` api. e.g:
     ```swift 
         let mediaOption = MediaOption.audioOnly()
-        webex.phone.dialPhoneNumber("+1800123456", option: mediaOption) { result in
+        webex.phone.dialPhoneNumber("+", option: mediaOption) { result in
             switch result {
                 case .success(let call):
                     // Call started successfully
@@ -103,10 +103,14 @@ To get started developer need to first login to CUCM and then wait for Phone Ser
         }
 
         // Put an active call on hold
-        call.holdCall(putOnHold: true)
+        call.holdCall(putOnHold: true) { error in 
+            if(error != nil) {
+                // hold success
+            }
+        }
         
         // start a new call that can be transferred later to the previous call
-        call.startAssociatedCall( dialNumber: "+1800123123", associationType: .transfer, isAudioCall: true) {[weak self] result in
+        call.startAssociatedCall( dialNumber: "+", associationType: .transfer, isAudioCall: true) {[weak self] result in
             switch result {
             case .success(let newCall):
                 // successfully started an associated call that can be transferred
@@ -125,10 +129,14 @@ To get started developer need to first login to CUCM and then wait for Phone Ser
         }
 
         // Put an active call on hold
-        call.holdCall(putOnHold: true)
+        call.holdCall(putOnHold: true) { error in 
+            if(error != nil) {
+                // hold success
+            }
+        }
         
         // start a new call that can be transferred later to the previous call
-        call.startAssociatedCall(dialNumber: "+1800123123", associationType: .merge, isAudioCall: true) {[weak self] result in
+        call.startAssociatedCall(dialNumber: "+", associationType: .merge, isAudioCall: true) {[weak self] result in
             switch result {
             case .success(let newCall):
                 // successfully started an associated call that can be transferred
