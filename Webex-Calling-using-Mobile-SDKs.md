@@ -160,7 +160,11 @@ newCall.mergeCall(targetCallId: oldCall.callId)
 Suppose there is an ongoing call between user A and user B. User A wants to connect with user C and transfer the call so that user B and user C remain in the call while user A drops from the call after call gets connected. This type of transfer is called an assisted transfer. Initiate an assisted transfer using the same `call?.startAssociatedCall` APIs.
 1. Put current active call on hold
 ```swift
-oldCall?.holdCall(putOnHold: true)
+oldCall?.holdCall(putOnHold: true) { error in 
+  if(error != nil) {
+       // hold success
+  }
+}
 ```
 2. Start a call with new participant's number that can be transferred later. Application needs to show a dial pad and capture the new participant's number.
 ```swift
