@@ -374,13 +374,17 @@ call.onInfoChanged = {
     // Indicates call info is updated
     // call.externalTrackingId can be used here to retrieve tracking id.
 }
+
+call.onCallHoldStateChanged = { holdResumeInfo in
+     // Indicates call's hold status changed
+}
 ```
 A few key events are:
 1. `onRinging` : Indicates that a call is placed and the remote participant's device is in the ringing state. An application can play a ring tone here.
 2. `onConnected` : Indicates that a call is successfully established. If a ring tone was playing, the application can stop it with this event. An application can show an appropriate in-call UI.
 3. `onDisconnected` : Indicates call is disconnected. The CallDisconnectedEvent event param has a `call` object of the disconnected call. This event is also notified if the call is answered on a different device by the same user or by a different user belonging to same hunt group. In such cases, if the incoming call notification is shown by the application then it needs to be dismissed.
 4. `onInfoChanged` : Indicates call details or object id updated.
-
+5. `onCallHoldStateChanged` : Indicates call's hold status changed.
 Incoming call sequence diagram:
 ![Incoming call sequence diagram](https://github.com/webex/webex-ios-sdk-example/blob/305448b4c10b7de7e2655304d8967cbd946ac595/images/ios_sequence_diagram.png)
 
