@@ -408,12 +408,12 @@ NOTE: Screen sharing will only work using v3 SDK with the latest `WebexBroadcast
 
 20. Background Noise Removal(BNR)
     
-    19.1 Enable BNR
+    1. Enable BNR
     ```swift
     webex.phone.audioBNREnabled = true
     ```
 
-    19.2 Set BNR mode, the default is `.HP`. It only affects if setting `audioBNREnabled` to true.
+    2. Set BNR mode, the default is `.HP`. It only affects if setting `audioBNREnabled` to true.
     ```swift
     webex.phone.audioBNRMode = .HP
     ```
@@ -424,4 +424,35 @@ NOTE: Screen sharing will only work using v3 SDK with the latest `WebexBroadcast
     let hasCalling = capability.isCallingSupported
     let hasMeeting = capability.isMeetingSupported
     let hasMessaging = capability.isMessagingSupported
+    ```
+
+22. Call history
+
+    The SDK provides call history functionality to retrieve, manage, and monitor call records from One-to-One direct calls.
+    
+    1. Get call history records
+    ```swift
+    // Returns a collection of CallHistoryRecord objects containing
+    let callHistoryItems = webex.phone.getCallHistory()
+    ```
+
+    2. Remove call history records
+    ```swift
+    // Removes specific call history records using their unique identifiers
+    // Use the record IDs obtained from getCallHistory() or event callbacks
+    webex.phone.removeCallHistoryRecords(recordIds: [recordIdToDelete])
+    ```
+
+    3. Register for call history events
+    ```swift
+    webex.phone.onCallHistoryEvent = { [weak self] (event) in
+        switch event {
+        case .syncCompleted:
+            // Call history synchronization completed
+        case .removed(let recordIds):
+            // Call history records removed successfully
+        case .removeFailed:
+            // Call history record removal failed
+        }
+    }
     ```
