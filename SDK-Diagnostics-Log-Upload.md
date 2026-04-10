@@ -1,5 +1,3 @@
-# SDK Diagnostics Log Upload
-
 ## Background
 
 When issues arise with the Webex iOS SDK, the most useful debugging artifacts are usually the SDK's diagnostic logs and, when applicable, audio dump files captured during a call or meeting.
