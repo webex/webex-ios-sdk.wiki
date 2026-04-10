@@ -51,4 +51,7 @@
 * [Video enabled in Control Hub](https://github.com/webex/webex-ios-sdk/wiki/Video-Enabled-in-Control-Hub)
 
 ### Person API's
-* [Presence Status APIs](https://github.com/webex/webex-ios-sdk/wiki/Presence-Status)
+* [Presence Status APIs](https://github.com/webex/webex-ios-sdk/wiki/Presence-Status
+
+### Others
+* [SDK Diagnostics Log Upload](https://github.com/webex/webex-ios-sdk/wiki/SDK-Diagnostics-Log-Upload)
