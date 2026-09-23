@@ -1,5 +1,6 @@
 ### App Bootstrap
 * [Integrating SDK with App](https://github.com/webex/webex-ios-sdk/wiki/Integrating-SDK-with-App)
+* [Integrating SDK with App using Swift Package Manager](https://github.com/webex/webex-ios-sdk/wiki/Integrating-SDK-with-App-using-Swift-Package-Manager) — available from WebexSDK 3.17.0
 * [Basic Usage Guide](https://github.com/webex/webex-ios-sdk/wiki/Basic-Usage-Guide)
 * [Migration Guide from SDK 2.x to 3.x](https://github.com/webex/webex-ios-sdk/wiki/Migration-Guide-from-SDK-2.x-to-3.x)
 * [App Registration for Mobile SDK 3.x](https://github.com/webex/webex-ios-sdk/wiki/App-Registration-for-Mobile-SDK-3.x)
