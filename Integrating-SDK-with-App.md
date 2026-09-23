@@ -7,6 +7,10 @@
 
 ## Install
 
+The Webex iOS SDK can be integrated using either **CocoaPods** or **Swift Package Manager (SPM)**.
+
+> **Swift Package Manager** is supported from WebexSDK **`3.17.0`** onward, and requires Xcode 15 or later and an iOS 15 or later deployment target. If you prefer SPM, follow [Integrating SDK with App using Swift Package Manager.md](./Integrating%20SDK%20with%20App%20using%20Swift%20Package%20Manager.md) instead of the CocoaPods steps below. Both channels deliver the same binaries.
+
 Assuming you already have an Xcode project, e.g. _MyWebexApp_, for your iOS app, here are the steps to integrate the Webex iOS SDK into your Xcode project using [CocoaPods](http://cocoapods.org):
 
 1. Install CocoaPods:
@@ -46,7 +50,7 @@ Assuming you already have an Xcode project, e.g. _MyWebexApp_, for your iOS app,
 
     ```
     target 'MyWebexAppBroadcastExtension' do
-        platform :ios, '13'
+        platform :ios, '15.0'
         pod 'WebexBroadcastExtensionKit'
     end
     ```
