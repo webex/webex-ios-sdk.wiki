@@ -1,6 +1,6 @@
 > The Cisco Webex™ iOS SDK Version 3.0.0
 
-The Cisco Webex iOS SDK Version 3.0.0 is a major rewrite of the version 2.x. It introduces a completely new architecture based on the same technology that powers the native Webex apps. This includes a lot of enhancements with the performance of the SDK most notably with the introduction of a local datawarehouse to cache all the spaces, messages, people, calls and much more. It also introduces a revolutionary new Catch up API that avoids redundant fetching of information from servers. Future updates and feature parity with the native clients will also be quicker than what it is at present. The v3 SDK is built in **Swift 5** and requires **iOS 13** or later. If you have developed an app with Cisco Webex SDK version 2.X, this guide will help you in transitioning from Webex SDK version 2 to version 3.
+The Cisco Webex iOS SDK Version 3.0.0 is a major rewrite of the version 2.x. It introduces a completely new architecture based on the same technology that powers the native Webex apps. This includes a lot of enhancements with the performance of the SDK most notably with the introduction of a local datawarehouse to cache all the spaces, messages, people, calls and much more. It also introduces a revolutionary new Catch up API that avoids redundant fetching of information from servers. Future updates and feature parity with the native clients will also be quicker than what it is at present. The v3 SDK is built in **Swift 5** and requires **iOS 15** or later from version 3.17.1 onward (earlier 3.x releases support iOS 13). If you have developed an app with Cisco Webex SDK version 2.X, this guide will help you in transitioning from Webex SDK version 2 to version 3.
 
 ## Table of Contents
 
@@ -32,12 +32,12 @@ Assuming you already have an Xcode project, e.g. _MyWebexApp_, for your iOS app,
     use_frameworks!
 
     target 'MyWebexApp' do
-      platform :ios, '13.0'
+      platform :ios, '15.0'
       pod 'WebexSDK'
     end
 
     target 'MyWebexAppBroadcastExtension' do
-        platform :ios, '13.0'
+        platform :ios, '15.0'
         pod 'WebexBroadcastExtensionKit'
     end
     ```

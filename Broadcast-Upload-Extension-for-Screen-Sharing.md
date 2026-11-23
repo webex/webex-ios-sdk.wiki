@@ -15,7 +15,7 @@ An app that contains one or more extensions is called a containing app. What is 
 1. Change your project Podfile, add WebexBroadcastExtensionKit for your broadcast extension target for example. Run pod install or pod update from your project directory.
 ```swift
 target 'SDKExampleBroadcastExtension' do
-    platform :ios, '13.0'
+    platform :ios, '15.0'
     pod 'WebexBroadcastExtensionKit'
 end
 ```

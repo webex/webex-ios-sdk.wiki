@@ -123,7 +123,7 @@ These APIs intentionally crash the process and should only be used in controlled
 
 ## Supported iOS Versions
 
-The repository currently sets the iOS SDK deployment target to iOS 13.0.
+The repository currently sets the iOS SDK deployment target to iOS 15.0.
 
 | Capability | iOS support in this branch |
 |---|---|
